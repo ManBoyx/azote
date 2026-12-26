@@ -1,0 +1,33 @@
+name: Signaler un problème / Report a problem
+description: Quelque chose ne marche pas dans Azote / Something doesn't work in Azote
+title: "[Problème] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        En français ou en anglais, comme tu veux. Ne mets ni mot de passe ni information privée : tout le monde peut lire cette page.
+        French or English, both are fine. Don't include passwords or private details: anyone can read this page.
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: Ton système / Your system
+      options: ["Ubuntu / Mint / Debian", "Fedora", "openSUSE", "Arch / CachyOS / Manjaro", "AppImage (autre Linux / other Linux)", "Windows", "Android (Azote léger / light)", "Android (Azote)"]
+    validations: { required: true }
+  - type: input
+    id: details
+    attributes:
+      label: Version et bureau, ou modèle du téléphone / Version and desktop, or phone model
+      placeholder: "Ubuntu 24.04, GNOME, Wayland"
+    validations: { required: true }
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que se passe-t-il ? / What happens?
+      description: Ce que tu faisais, ce que tu attendais, ce qui est arrivé. / What you were doing, what you expected, what happened instead.
+    validations: { required: true }
+  - type: textarea
+    id: images
+    attributes:
+      label: Captures d'écran / Screenshots
+      description: Glisse tes images ici. / Drop your images here.
